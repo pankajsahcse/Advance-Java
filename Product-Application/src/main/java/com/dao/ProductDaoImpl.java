@@ -94,8 +94,10 @@ public class ProductDaoImpl implements ProductDao {
 			pst.setDate(3, java.sql.Date.valueOf(p.getMfgdate()));
 
 			pst.setInt(4, p.getPid());
+			
+			int i = pst.executeUpdate();
 
-			return true;
+			return i > 0;
 
 		} catch (Exception e) {
 			e.printStackTrace();

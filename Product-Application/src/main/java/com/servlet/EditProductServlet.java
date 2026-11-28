@@ -7,8 +7,10 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import com.model.Product;
+import com.model.User;
 import com.service.ProductService;
 import com.service.ProductServiceImpl;
 
@@ -17,14 +19,27 @@ public class EditProductServlet extends HttpServlet {
 
 	private static final long serialVersionUID = 1L;
 
+	@Override
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+
+		HttpSession session = request.getSession(false);
+
+		User u = null;
+
+		if (session != null) {
+			u = (User) session.getAttribute("user");
+		}
+
+		if (u == null) {
+			response.sendRedirect("Login.html");
+			return;
+		}
 
 		response.setContentType("text/html;charset=UTF-8");
 		PrintWriter out = response.getWriter();
 
 		int pid = Integer.parseInt(request.getParameter("id"));
-		
 
 		ProductService pservice = new ProductServiceImpl();
 
@@ -70,4 +85,10 @@ public class EditProductServlet extends HttpServlet {
 			out.println("<h2>Product Not Found</h2>");
 		}
 	}
+	
+	
+	
+	
+	
+	
 }

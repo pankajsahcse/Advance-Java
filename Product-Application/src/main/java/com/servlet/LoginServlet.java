@@ -9,6 +9,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 import com.model.User;
 import com.service.LoginService;
@@ -21,8 +22,6 @@ public class LoginServlet extends HttpServlet {
 			throws ServletException, IOException {
 
 		PrintWriter out = response.getWriter();
-
-		System.out.println("Login Servlet");
 		
 		String username = request.getParameter("uname");
 		String password = request.getParameter("passwd");
@@ -33,10 +32,14 @@ public class LoginServlet extends HttpServlet {
 		
 			
 		if(u != null) {
-			System.out.println("Success login");
-			out.println("<h1>Authenticate Successfull</h1>");
-			out.println("Welcome " + username);
 			
+			// Http Session Create 			
+			HttpSession session = request.getSession();
+			
+			session.setAttribute("user", u);
+			
+			System.out.println("Success login in Loginn Servlet");
+				
 			RequestDispatcher rd = request.getRequestDispatcher("showProduct");
 			rd.forward(request, response);
 			
