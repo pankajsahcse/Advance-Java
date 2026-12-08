@@ -13,6 +13,8 @@ public class MySpringConfiguration {
 		ResourceBundleMessageSource ms = new ResourceBundleMessageSource();
 
 		ms.setBasename("messages");
+		ms.setDefaultEncoding("UTF-8");
+		ms.setFallbackToSystemLocale(false);
 
 		return ms;
 
