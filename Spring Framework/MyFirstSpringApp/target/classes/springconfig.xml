@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xsi:schemaLocation="http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"
+	xmlns:context="http://www.springframework.org/schema/context">
+
+
+	<bean id="hwlbean" class="com.model.HelloWorld"></bean>
+
+	<!-- This is setter Injection -->
+	<bean id="u1" class="com.model.MyUser">
+		<property name="uid" value="10"></property>
+		<property name="uname" value="Pankaj"></property>
+		<property name="mob" value="77777"></property>
+	</bean>
+
+	<bean id="u2" class="com.model.MyUser" scope="prototype">
+		<property name="uid" value="11"></property>
+		<property name="uname" value="Sergio"></property>
+		<property name="mob" value="44444"></property>
+	</bean>
+
+
+	<!-- This is Constructor Injection -->
+	<bean id="u3" class="com.model.MyUser">
+		<!-- <constructor-arg type="int" value="10"></constructor-arg> --> <!-- Use when there is no any other int -->
+		<constructor-arg index="0" value="10"></constructor-arg>
+		<constructor-arg index="1" value="Robin"></constructor-arg>
+		<constructor-arg index="2" value="33333"></constructor-arg>
+	</bean>
+
+
+	<!-- create LocalDate Object -->
+	<bean id="date1" class="java.time.LocalDate"
+		factory-method="parse">
+		<constructor-arg value="2026-01-10" />
+	</bean>
+
+	<bean id="p1" class="com.model.Product" scope="prototype">
+		<property name="pid" value="100"></property>
+		<property name="pname" value="Laptop"></property>
+		<property name="qty" value="10"></property>
+		<property name="ldt" ref="date1"></property>
+	</bean>
+
+</beans>
+
+	

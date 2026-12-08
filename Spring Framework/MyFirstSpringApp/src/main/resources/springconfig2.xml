@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xsi:schemaLocation="http://www.springframework.org/schema/aop http://www.springframework.org/schema/aop/spring-aop.xsd
+		http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd"
+	xmlns:context="http://www.springframework.org/schema/context">
+
+	<!-- Bean wiring -->
+	<bean id="a11" class="com.demo.model.Address">
+		<property name="city" value="Pune"></property>
+		<property name="pincode" value="411002"></property>
+	</bean>
+	
+	
+	
+	<bean id="per" class="com.demo.model.Person" >
+		<property name="pid" value="101"></property>
+		<property name="pname" value="Hariom"></property>
+		 <property name="addr" ref="a11"></property><!-- Use autowire instead of this line -->
+	</bean>
+
+	<bean id="addr" class="com.demo.model.Address">
+		<property name="city" value="Mumbai"></property>
+		<property name="pincode" value="40001"></property>
+	</bean>
+
+	<bean id="per1" class="com.demo.model.Person" autowire="byName">
+		<property name="pid" value="101"></property>
+		<property name="pname" value="Hariom"></property>
+		<!-- <property name="addr" ref="a11"></property> --> <!-- Use autowire instead of this line -->
+	</bean>
+
+
+
+</beans>
+
+	
