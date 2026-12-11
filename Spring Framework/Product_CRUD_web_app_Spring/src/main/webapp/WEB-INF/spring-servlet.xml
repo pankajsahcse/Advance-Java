@@ -23,8 +23,6 @@
 
 	<mvc:annotation-driven />
 
-	<mvc:resources mapping="/images/**"
-		location="file:///D:/GIT/Advance%20Java%20Git/Spring%20Framework/Product_CRUD_web_app_Spring/src/main/webapp/images/" />
 
 	<!-- Static Resources: Images, CSS, JavaScript -->
 	<mvc:default-servlet-handler />
