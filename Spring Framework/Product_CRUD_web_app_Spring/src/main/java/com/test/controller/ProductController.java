@@ -26,21 +26,22 @@ import jakarta.validation.Valid;
 @Controller
 @RequestMapping("/product")
 public class ProductController {
-
-	static final String UPLOAD_FOLDER = "D:/Advance Java/Spring Framework/Product_CRUD_web_app_Spring/src/main/webapp/images/";
-
+	
+	static final String UPLOAD_FOLDER = "D:/GIT/Advance Java Git/Spring Framework/Product_CRUD_web_app_Spring/src/main/webapp/images/";
 	@Autowired
 	private ProductService pservice;
 
 	@GetMapping("/viewproduct")
 	public ModelAndView getAllProducts(HttpSession session) {
 		User u = (User) session.getAttribute("user");
+		
+		System.out.println(u);
 
 		if (u != null) {
 			List<Product> plist = pservice.getAllProduct();
 			return new ModelAndView("displayproduct", "plist", plist);
 		} else {
-			return new ModelAndView("loginform", "message", "Wrong credentials pls reenter");
+			return new ModelAndView("login", "message", "Wrong credentials pls reenter");
 		}
 
 	}
@@ -74,19 +75,19 @@ public class ProductController {
 
 	@GetMapping("/editproduct/{pid}")
 	public ModelAndView editProduct(@PathVariable("pid") int pid) {
-		
+
 		Product p = pservice.getById(pid);
-		
+
 		return new ModelAndView("editproduct", "p", p);
 
 	}
-	
+
 	@PostMapping("/update")
 	public String updateProduct(@Valid @ModelAttribute("p") Product product, BindingResult result,
 			@RequestParam("image") MultipartFile file) throws IllegalStateException, IOException {
 
 		if (result.hasErrors()) {
-			return "addproduct"; // jsp page
+			return "editproduct"; // jsp page
 		} else {
 			String fileName = file.getOriginalFilename();
 			String path = UPLOAD_FOLDER;

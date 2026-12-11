@@ -16,11 +16,11 @@ public class LoginDaoImpl implements LoginDao {
 	@Override
 	public User auntheticateUser(String uname, String passwd) {
 
-		String sql = "SELECT * FROM MYUSER WHERE USERNAME = ? AND PASSWORD = ?";
+		String sql = "SELECT * FROM MYUSER WHERE UNAME = ? AND PASSWORD = ?";
 		try {
 			return jdbctemplate.queryForObject(sql, (rs, rowNum) -> {
 				User user = new User();
-				user.setUname(rs.getString("username"));
+				user.setUname(rs.getString("uname"));
 
 				user.setRole(rs.getString("role"));
 				return user;

@@ -59,7 +59,7 @@ public class ProductDaoImpl implements ProductDao {
 	@Override
 	public Product getProductById(int pid) {
 
-		String sql = "select * from product where pid = ?";
+		String sql = "select * from myproductspring where pid = ?";
 
 		Product prod = jdbctemplate.queryForObject(sql, new Object[] { pid },
 				new BeanPropertyRowMapper<>(Product.class));
@@ -70,7 +70,7 @@ public class ProductDaoImpl implements ProductDao {
 	@Override
 	public boolean updateProduct(@Valid Product product) {
 
-		String sql = "update product set qty=?,price=? where pid=?";
+		String sql = "update myproductspring set qty=?,price=? where pid=?";
 
 		int n = jdbctemplate.update(sql, new Object[] { product.getQty(), product.getPrice(), product.getPid() });
 		return n > 0;

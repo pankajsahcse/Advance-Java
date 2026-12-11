@@ -1,11 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
 	pageEncoding="ISO-8859-1"%>
-	 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Display Product</title>
 </head>
 <body>
 
@@ -17,7 +17,7 @@
 			<th>Product Name</th>
 			<th>Quantity</th>
 			<th>Price</th>
-			<th>Mfgdate</th>			
+			<th>Mfgdate</th>
 			<th>image file name</th>
 			<th>action</th>
 		</tr>
@@ -29,8 +29,8 @@
 				<td>${prod.price }</td>
 				<td>${prod.mfgdate }</td>
 				<td><img
-					src="http://localhost:8080${pageContext.request.contextPath}/product/image/${prod.imagefilename}"
-					width="100" height="100"></img></td>
+					src="${pageContext.request.contextPath}/images/${prod.imagefilename}"
+					width="100" height="100"></td>
 				<td><a href="editproduct/${prod.pid}">edit</a>/ <a
 					href="deleteproduct/${prod.pid}">delete</a></td>
 			</tr>

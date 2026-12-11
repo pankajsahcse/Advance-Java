@@ -6,13 +6,15 @@
 <html>
 <head>
 <meta charset="ISO-8859-1">
-<title>Insert title here</title>
+<title>Edit Product</title>
 </head>
 <body>
 
 
-	<form:form modelAttribute="p" action="update" method="post"
-		enctype="multipart/form-data">
+	<form:form modelAttribute="p"
+    action="${pageContext.request.contextPath}/product/update"
+    method="post"
+    enctype="multipart/form-data">
 
     Product Id:
     <form:input path="pid" />
