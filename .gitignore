@@ -4,8 +4,20 @@
 
 # Eclipse generated files
 bin/
-
-# IDE files (optional)
 .metadata/
+.settings/
+.classpath
+.project
 
-target/
+# Maven target folders
+**/target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
