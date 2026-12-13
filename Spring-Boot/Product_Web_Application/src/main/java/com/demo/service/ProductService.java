@@ -12,4 +12,10 @@ public interface ProductService {
 
 	void addNewProduct(Product p);
 
+	void deleteProductById(int pid);
+
+	Product getProductById(int pid);
+
+	void updateProduct(Product prod);
+
 }
