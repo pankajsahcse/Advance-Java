@@ -48,11 +48,19 @@ public class ProductController {
 	    }
 	}
 
+//	@PostMapping("/addproduct")
+//	public ResponseEntity<Product> addProduct(@RequestBody Product p) {
+//		Product saveProduct = pservice.addProduct(p);
+//
+//		return ResponseEntity.status(HttpStatus.CREATED).body(saveProduct);
+//	}
+	
 	@PostMapping("/addproduct")
-	public ResponseEntity<Product> addProduct(@RequestBody Product p) {
-		Product saveProduct = pservice.addProduct(p);
+	public ResponseEntity<String> addProduct(@RequestBody Product p) {
 
-		return ResponseEntity.status(HttpStatus.CREATED).body(saveProduct);
+	 pservice.addProduct(p);
+
+	    return ResponseEntity.ok("Product added successfully");
 	}
 
 	@PutMapping("/updateproducts/{pid}")
