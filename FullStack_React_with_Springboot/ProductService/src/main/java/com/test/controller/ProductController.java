@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatus;
 
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,13 +22,14 @@ import com.test.dto.ProductDto;
 import com.test.model.Product;
 import com.test.service.ProductService;
 
+
+@CrossOrigin(origins = "http://localhost:5173")
 @RestController
 @RequestMapping("/product")
 public class ProductController {
 
 	@Autowired
 	private ProductService pservice;
-
 
 	@GetMapping("getproducts")
 	public ResponseEntity<List<Product>> getAllProducts() {
@@ -39,13 +41,13 @@ public class ProductController {
 	@GetMapping("/getproduct/{pid}")
 	public ResponseEntity<Product> getProductById(@PathVariable int pid) {
 
-	    Product p = pservice.getProductById(pid);
+		Product p = pservice.getProductById(pid);
 
-	    if (p != null) {
-	        return ResponseEntity.ok(p);
-	    } else {
-	        return ResponseEntity.notFound().build();
-	    }
+		if (p != null) {
+			return ResponseEntity.ok(p);
+		} else {
+			return ResponseEntity.notFound().build();
+		}
 	}
 
 //	@PostMapping("/addproduct")
@@ -54,13 +56,13 @@ public class ProductController {
 //
 //		return ResponseEntity.status(HttpStatus.CREATED).body(saveProduct);
 //	}
-	
+
 	@PostMapping("/addproduct")
 	public ResponseEntity<String> addProduct(@RequestBody Product p) {
 
-	 pservice.addProduct(p);
+		pservice.addProduct(p);
 
-	    return ResponseEntity.ok("Product added successfully");
+		return ResponseEntity.ok("Product added successfully");
 	}
 
 	@PutMapping("/updateproducts/{pid}")
