@@ -1,12 +1,12 @@
 import React, { useState } from 'react'
-import CourseServices from '../services/ProductServices'
 import { useNavigate } from 'react-router-dom';
+import ProductServices from '../services/ProductServices';
 
 export default function Form() {
 
     const navigate = useNavigate();
 
-    const [formdetails, setFormDetails] = useState({ cid: "", cname: "", duration: "", capacity: "" });
+    const [formdetails, setFormDetails] = useState({ pid: "", pname: "", qty: "", price: "", mfgdate: "", cid: "" });
 
     const handleChange = (event) => {
         // Destructuring
@@ -18,17 +18,19 @@ export default function Form() {
     const addProduct = (event) => {
         event.preventDefault();
 
-        CourseServices.addCourse(formdetails);
+        ProductServices.addProduct(formdetails);
         navigate("/product")
     }
 
     // Reset the Form 
     const resetForm = () => {
         setFormDetails({
-            cid: "",
-            cname: "",
-            duration: "",
-            capacity: ""
+            pid: "",
+            pname: "",
+            qty: "",
+            price: "",
+            mfgdate: "",
+            cid: ""
         });
     };
 
@@ -49,11 +51,11 @@ export default function Form() {
 
                     <input
                         type="number"
-                        name="cid"
+                        name="pid"
                         placeholder="Enter Product ID"
                         className="w-full border border-gray-300 rounded-lg p-2"
                         required
-                        value={formdetails.cid}
+                        value={formdetails.pid}
                         onChange={handleChange}
                     />
                 </div>
@@ -66,11 +68,11 @@ export default function Form() {
 
                     <input
                         type="text"
-                        name="cname"
+                        name="pname"
                         placeholder="Enter Product Name"
                         className="w-full border border-gray-300 rounded-lg p-2"
                         required
-                        value={formdetails.cname}
+                        value={formdetails.pname}
                         onChange={handleChange}
                     />
                 </div>
@@ -83,11 +85,11 @@ export default function Form() {
 
                     <input
                         type="number"
-                        name="duration"
+                        name="qty"
                         placeholder="Enter Quantity"
                         className="w-full border border-gray-300 rounded-lg p-2"
                         required
-                        value={formdetails.duration}
+                        value={formdetails.qty}
                         onChange={handleChange}
                     />
                 </div>
@@ -100,16 +102,16 @@ export default function Form() {
 
                     <input
                         type="number"
-                        name="capacity"
+                        name="price"
                         placeholder="Enter Product Price"
                         className="w-full border border-gray-300 rounded-lg p-2"
                         required
-                        value={formdetails.capacity}
+                        value={formdetails.price}
                         onChange={handleChange}
                     />
                 </div>
 
-                 {/* MFG Date */}
+                {/* MFG Date */}
                 <div>
                     <label className="block font-medium mb-1">
                         Manufacture Date
@@ -117,15 +119,15 @@ export default function Form() {
 
                     <input
                         type="date"
-                        name="capacity"
+                        name="mfgdate"
                         className="w-full border border-gray-300 rounded-lg p-2"
                         required
-                        value={formdetails.capacity}
+                        value={formdetails.mfgdate}
                         onChange={handleChange}
                     />
                 </div>
 
-                  {/* Category Id */}
+                {/* Category Id */}
                 <div>
                     <label className="block font-medium mb-1">
                         Category Id
@@ -133,11 +135,11 @@ export default function Form() {
 
                     <input
                         type="number"
-                        name="category"
+                        name="cid"
                         placeholder="Enter Product Category"
                         className="w-full border border-gray-300 rounded-lg p-2"
                         required
-                        value={formdetails.capacity}
+                        value={formdetails.cid}
                         onChange={handleChange}
                     />
                 </div>

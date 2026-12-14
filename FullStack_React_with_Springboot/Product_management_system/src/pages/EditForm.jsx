@@ -1,127 +1,176 @@
-import React, { useEffect } from 'react'
-import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
 
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import ProductServices from '../services/ProductServices';
 
-
 export default function EditForm() {
-
- //. /edit/:id.    state={courseData:course}
 
     const navigate = useNavigate();
     const location = useLocation();
 
-    const [formdetails, setFormDetails] = useState({ cid: "", cname: "", duration: "", capacity: "" });
+    const [formdetails, setFormDetails] = useState({
+        pid: "",
+        pname: "",
+        qty: "",
+        price: "",
+        mfgdate: "",
+        cid: ""
+    });
 
+    // Assign existing product data into form
+    // useEffect(() => {
+    //     if (location.state?.productData) {
+    //         setFormDetails({ ...location.state.productData });
+    //     }
+    // }, [location.state]);
 
-    // Assigning the courseData into the form for editing
+    useEffect(() => {
+        if (location.state?.productData) {
 
-    useEffect(() =>{
-        // Previous component se bheja gaya state receive karta hai.
-        // and previous componet ke liye location use hota hai 
-        setFormDetails({...location.state.courseData})
-    },[])
+            const product = location.state.productData;
+
+            setFormDetails({
+                pid: product.pid ?? "",
+                pname: product.pname ?? "",
+                qty: product.qty ?? "",
+                price: product.price ?? "",
+                mfgdate: product.mfgdate ?? "",
+                cid: product.cid ?? ""
+            });
+
+        }
+    }, [location.state]);
 
     const handleChange = (event) => {
-        // Destructuring
         let { name, value } = event.target;
-        setFormDetails({ ...formdetails, [name]: value });
-    }
 
-    // After Adding the course navigate to the Course Component
-    const updateCourse = (event) => {
+        setFormDetails({ ...formdetails, [name]: value });
+    };
+
+    // Update Product
+    const updateProduct = (event) => {
         event.preventDefault();
 
-        CourseServices.updateCourse(formdetails);
-        navigate("/courses")
-    }
+        ProductServices.updateProduct(formdetails)
+            .then((response) => {
+                console.log("Product updated successfully");
+                navigate("/product");
+            })
+            .catch((error) => {
+                console.log("Error updating product:", error);
+            });
+    };
 
-    // Reset the Form 
+    // Reset Form
     const resetForm = () => {
-        setFormDetails({
-            cid: "",
-            cname: "",
-            duration: "",
-            capacity: ""
-        });
+        setFormDetails({ ...location.state.productData });
     };
 
     return (
         <div className="max-w-lg mx-auto mt-10 p-6 bg-white shadow-lg rounded-xl">
 
             <h2 className="text-2xl font-bold text-center mb-6">
-                Edit Course
+                Edit Product
             </h2>
 
-            <form className="space-y-4">
+            <form className="space-y-4" onSubmit={updateProduct}>
 
-                {/* Course ID */}
+                {/* Product ID */}
                 <div>
                     <label className="block font-medium mb-1">
-                        Course ID
+                        Product ID
+                    </label>
+
+                    <input
+                        type="number"
+                        name="pid"
+                        className="w-full border border-gray-300 rounded-lg p-2"
+                        required
+                        value={formdetails.pid}
+                        readOnly
+                    />
+                </div>
+
+                {/* Product Name */}
+                <div>
+                    <label className="block font-medium mb-1">
+                        Product Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="pname"
+                        placeholder="Enter Product Name"
+                        className="w-full border border-gray-300 rounded-lg p-2"
+                        required
+                        value={formdetails.pname}
+                        onChange={handleChange}
+                    />
+                </div>
+
+                {/* Quantity */}
+                <div>
+                    <label className="block font-medium mb-1">
+                        Quantity
+                    </label>
+
+                    <input
+                        type="number"
+                        name="qty"
+                        placeholder="Enter Quantity"
+                        className="w-full border border-gray-300 rounded-lg p-2"
+                        required
+                        value={formdetails.qty}
+                        onChange={handleChange}
+                    />
+                </div>
+
+                {/* Price */}
+                <div>
+                    <label className="block font-medium mb-1">
+                        Product Price
+                    </label>
+
+                    <input
+                        type="number"
+                        name="price"
+                        placeholder="Enter Product Price"
+                        className="w-full border border-gray-300 rounded-lg p-2"
+                        required
+                        value={formdetails.price}
+                        onChange={handleChange}
+                    />
+                </div>
+
+                {/* Manufacture Date */}
+                <div>
+                    <label className="block font-medium mb-1">
+                        Manufacture Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="mfgdate"
+                        className="w-full border border-gray-300 rounded-lg p-2"
+                        required
+                        value={formdetails.mfgdate}
+                        onChange={handleChange}
+                    />
+                </div>
+
+                {/* Category ID */}
+                <div>
+                    <label className="block font-medium mb-1">
+                        Category ID
                     </label>
 
                     <input
                         type="number"
                         name="cid"
-                        placeholder="Enter Course ID"
+                        placeholder="Enter Category ID"
                         className="w-full border border-gray-300 rounded-lg p-2"
                         required
                         value={formdetails.cid}
-                        onChange={handleChange}
-                        readOnly
-                    />
-                </div>
-
-                {/* Course Name */}
-                <div>
-                    <label className="block font-medium mb-1">
-                        Course Name
-                    </label>
-
-                    <input
-                        type="text"
-                        name="cname"
-                        placeholder="Enter Course Name"
-                        className="w-full border border-gray-300 rounded-lg p-2"
-                        required
-                        value={formdetails.cname}
-                        onChange={handleChange}
-                        readOnly
-                    />
-                </div>
-
-                {/* Duration */}
-                <div>
-                    <label className="block font-medium mb-1">
-                        Duration
-                    </label>
-
-                    <input
-                        type="number"
-                        name="duration"
-                        placeholder="Enter Course Duration"
-                        className="w-full border border-gray-300 rounded-lg p-2"
-                        required
-                        value={formdetails.duration}
-                        onChange={handleChange}
-                    />
-                </div>
-
-                {/* Capacity */}
-                <div>
-                    <label className="block font-medium mb-1">
-                        Capacity
-                    </label>
-
-                    <input
-                        type="number"
-                        name="capacity"
-                        placeholder="Enter Course Capacity"
-                        className="w-full border border-gray-300 rounded-lg p-2"
-                        required
-                        value={formdetails.capacity}
                         onChange={handleChange}
                     />
                 </div>
@@ -130,11 +179,10 @@ export default function EditForm() {
                 <div className="flex gap-3">
 
                     <button
-                        type="button"
+                        type="submit"
                         className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg"
-                        onClick={updateCourse}
                     >
-                        Update Course
+                        Update Product
                     </button>
 
                     <button
@@ -149,10 +197,5 @@ export default function EditForm() {
 
             </form>
         </div>
-    )
+    );
 }
-
-
-
-
-// By using the Params

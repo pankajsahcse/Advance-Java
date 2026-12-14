@@ -33,8 +33,20 @@ class ProductServices {
     // }
 
 
-    getAllProducts(){
+    getAllProducts() {
         return axios.get(`${BASE_URL}/getproducts`);
+    }
+
+    removeProduct(pid) {
+        return axios.delete(`${BASE_URL}/delete/${pid}`)
+    }
+
+    addProduct(product) {
+        return axios.post(`${BASE_URL}/addproduct`, product);
+    }
+
+    updateProduct(product) {
+        return axios.put(`${BASE_URL}/updateproducts/${product.pid}`,product);
     }
 
 }

@@ -34,9 +34,14 @@ export default function Product() {
         fetchData();
      },[])
 
-     const deleteProduct = (cid) =>{
-        ProductServices.removeProduct(cid);
-        fetchData();
+     const deleteProduct = (pid) =>{
+        ProductServices.removeProduct(pid)
+             .then((response) =>{
+                fetchData();
+             })
+             .catch((error)=>{
+                console.log("Delete failed:", error);
+             })
      }
 
     return (
@@ -92,7 +97,7 @@ export default function Product() {
                                 <td className="border border-gray-300 p-3">
 
                                     {/* Navigate to edit/id and passing our total data of course in courseData */}
-                                    <Link to={`/edit/${product.cid}`} state={{ courseData: product }}>
+                                    <Link to={`/edit/${product.pid}`} state={{ productData: product }}>
                                         <button className="bg-yellow-500 text-white px-4 py-2 rounded mr-2 hover:bg-yellow-600">
                                             Edit
                                         </button>
@@ -102,7 +107,7 @@ export default function Product() {
 
 
                                     <button className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600"
-                                        onClick={() => deleteProduct(product.cid)}>
+                                        onClick={() => deleteProduct(product.pid)}>
                                         Delete
                                     </button>
                                 </td>
