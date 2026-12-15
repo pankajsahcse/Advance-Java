@@ -14,21 +14,35 @@ export default function Product() {
     //     setcarr([...newArr]);
     // }, [])
 
-     const fetchData = (()=>{
-        // This will for static data which are in constructor
-        //   var newArr = ProductServices.getAllCourses();
-        //    setcarr([...newArr]);
+    //  const fetchData = (()=>{
+    //     // This will for static data which are in constructor
+    //     //   var newArr = ProductServices.getAllCourses();
+    //     //    setcarr([...newArr]);
 
 
-        ProductServices.getAllProducts()
-              .then((response) =>{
-                setProducts(response.data);
-                console.log(response.data);
-              })
-              .catch((error) =>{
-                console.log("Error fetching products:", error);
-              });
-     });
+    //     ProductServices.getAllProducts()
+    //           .then((response) =>{
+    //             setProducts(response.data);
+    //             console.log(response.data);
+    //           })
+    //           .catch((error) =>{
+    //             console.log("Error fetching products:", error);
+    //           });
+    //  });
+
+     // Using Async and await 
+
+     const fetchData = async () =>{
+        try{
+            const response = await ProductServices.getAllProducts();
+
+            setProducts(response.data);
+            console.log(response.data);
+            
+        }catch(error){
+             console.log("Error fetching products:", error);
+        }
+     }
 
      useEffect(()=>{
         fetchData();
