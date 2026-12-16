@@ -15,12 +15,28 @@ export default function Form() {
     }
 
     // After Adding the course navigate to the Course Component
-    const addProduct = (event) => {
-        event.preventDefault();
+    // const addProduct = (event) => {
+    //     event.preventDefault();
 
-        ProductServices.addProduct(formdetails);
-        navigate("/product")
+    //     ProductServices.addProduct(formdetails);
+    //     navigate("/product")
+    // }
+
+  // Using Async Await  
+ // After Adding the product navigate to the Product Component
+const addProduct = async (event) => {
+    event.preventDefault();
+
+    try {
+        const response = await ProductServices.addProduct(formdetails);
+
+        console.log("Product added successfully");
+        navigate("/product");
+
+    } catch (error) {
+        console.log("Error adding product:", error);
     }
+};
 
     // Reset the Form 
     const resetForm = () => {

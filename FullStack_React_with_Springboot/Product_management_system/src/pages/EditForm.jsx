@@ -47,19 +47,39 @@ export default function EditForm() {
         setFormDetails({ ...formdetails, [name]: value });
     };
 
-    // Update Product
-    const updateProduct = (event) => {
-        event.preventDefault();
+// Using Promise Object
 
-        ProductServices.updateProduct(formdetails)
-            .then((response) => {
-                console.log("Product updated successfully");
-                navigate("/product");
-            })
-            .catch((error) => {
-                console.log("Error updating product:", error);
-            });
-    };
+    // Update Product
+    // const updateProduct = (event) => {
+    //     event.preventDefault();
+
+    //     ProductServices.updateProduct(formdetails)
+    //         .then((response) => {
+    //             console.log("Product updated successfully");
+    //             navigate("/product");
+    //         })
+    //         .catch((error) => {
+    //             console.log("Error updating product:", error);
+    //         });
+    // };
+
+// Using async await function
+
+   const updateProduct = async (event) =>{
+    event.preventDefault();
+
+    try{
+
+        const response = await ProductServices.updateProduct(formdetails);
+        console.log("Product Update Successfully");
+        navigate("/product");
+        
+    }catch(error){
+        console.log("Error Updating product", error);
+        
+    }
+
+   }
 
     // Reset Form
     const resetForm = () => {

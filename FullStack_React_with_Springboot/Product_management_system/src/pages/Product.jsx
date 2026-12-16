@@ -48,6 +48,7 @@ export default function Product() {
         fetchData();
      },[])
 
+ // Delete using Promise Object    
      const deleteProduct = (pid) =>{
         ProductServices.removeProduct(pid)
              .then((response) =>{
@@ -57,6 +58,20 @@ export default function Product() {
                 console.log("Delete failed:", error);
              })
      }
+
+// Deleting Using Async Await
+
+//    const deleteProduct = async (pid) =>{
+//        try {
+
+//          await ProductServices.removeProduct(pid);
+//          fetchData();
+        
+//        } catch (error) {
+//         console.log("Deleted Failed :", error);
+        
+//        }
+//    }
 
     return (
         <div className="p-8">
