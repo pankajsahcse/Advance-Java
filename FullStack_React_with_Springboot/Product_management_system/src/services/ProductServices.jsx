@@ -1,6 +1,14 @@
 import axios from "axios";
 const BASE_URL = "http://localhost:9090/product";
 
+// Common Authentication
+const getAuthConfig = () => ({
+    auth: {
+        username: sessionStorage.getItem("username"),
+        password: sessionStorage.getItem("password")
+    }
+});
+
 class ProductServices {
     // constructor() {
     //     this.carr = [{ cid: 1000, cname: 'Java', duration: 100, capacity: 200 },
@@ -34,21 +42,21 @@ class ProductServices {
 
 
     getAllProducts() {
-        return axios.get(`${BASE_URL}/getproducts`);
+        return axios.get(`${BASE_URL}/getproducts`, getAuthConfig());
     }
 
     removeProduct(pid) {
-        return axios.delete(`${BASE_URL}/delete/${pid}`)
+        return axios.delete(`${BASE_URL}/delete/${pid}`, getAuthConfig());
     }
 
     addProduct(product) {
-        return axios.post(`${BASE_URL}/addproduct`, product);
+        return axios.post(`${BASE_URL}/addproduct`, product, getAuthConfig());
     }
 
     updateProduct(product) {
-        return axios.put(`${BASE_URL}/updateproducts/${product.pid}`,product);
+        return axios.put(`${BASE_URL}/updateproducts/${product.pid}`, product, getAuthConfig());
     }
 
 }
 
-export default new ProductServices()
+export default new ProductServices();

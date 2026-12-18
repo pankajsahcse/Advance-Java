@@ -1,32 +1,69 @@
-import { Route, Routes } from "react-router-dom"
-import MyNavbar from "./components/MyNavbar"
-import Home from "./pages/Home"
-import Product from "./pages/Product"
-import About from "./pages/About"
-import Form from "./pages/Form"
-import EditForm from "./pages/EditForm"
 
+import { Route, Routes, Navigate, useNavigate } from "react-router-dom";
+
+import MyNavbar from "./components/MyNavbar";
+import Home from "./pages/Home";
+import Product from "./pages/Product";
+import About from "./pages/About";
+import Form from "./pages/Form";
+import EditForm from "./pages/EditForm";
+import Login from "./components/Login";
 
 function App() {
 
-  return (
-    <>
-      <MyNavbar />
+    const navigate = useNavigate();
 
-      <Routes>
-        
-        <Route path="/" element={<Home />} />
-        <Route path="/home" element={<Home />} >  </Route>
-        <Route path="/product" element={<Product />} >  </Route>
-        <Route path="/about" element={<About />} >  </Route>
-        <Route path="/form" element={<Form />} >  </Route>
+    const isAuthenticated = !!sessionStorage.getItem("username");
 
-        <Route path="/edit/:id" element= {<EditForm/>} ></Route>
+    const handleLogin = (username, password, data) => {
 
-      </Routes>
+        sessionStorage.setItem("username", username);
+        sessionStorage.setItem("password", password);
 
-    </>
-  )
+        navigate("/home");
+    };
+
+    return (
+        <>
+
+            {isAuthenticated && <MyNavbar />}
+
+            <Routes>
+
+                <Route path="/login" element={
+                    isAuthenticated
+                        ? <Navigate to="/home" />
+                        : <Login onLogin={handleLogin} />
+                } />
+
+                <Route path="/" element={
+                    <Navigate to={isAuthenticated ? "/home" : "/login"} />
+                } />
+
+                <Route path="/home" element={
+                    isAuthenticated ? <Home /> : <Navigate to="/login" />
+                } />
+
+                <Route path="/product" element={
+                    isAuthenticated ? <Product /> : <Navigate to="/login" />
+                } />
+
+                <Route path="/about" element={
+                    isAuthenticated ? <About /> : <Navigate to="/login" />
+                } />
+
+                <Route path="/form" element={
+                    isAuthenticated ? <Form /> : <Navigate to="/login" />
+                } />
+
+                <Route path="/edit/:id" element={
+                    isAuthenticated ? <EditForm /> : <Navigate to="/login" />
+                } />
+
+            </Routes>
+
+        </>
+    );
 }
 
-export default App
+export default App;
