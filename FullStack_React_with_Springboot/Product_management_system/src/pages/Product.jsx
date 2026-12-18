@@ -8,6 +8,7 @@ export default function Product() {
     // const [carr, setcarr] = useState([]);
 
     const [products, setProducts] = useState([]);
+    const [selectedProduct, setSelectedProduct] = useState(null);
 
     // useEffect(() => {
     //     var newArr = ProductServices.getAllCourses();
@@ -30,48 +31,48 @@ export default function Product() {
     //           });
     //  });
 
-     // Using Async and await 
+    // Using Async and await 
 
-     const fetchData = async () =>{
-        try{
+    const fetchData = async () => {
+        try {
             const response = await ProductServices.getAllProducts();
 
             setProducts(response.data);
             console.log(response.data);
-            
-        }catch(error){
-             console.log("Error fetching products:", error);
+
+        } catch (error) {
+            console.log("Error fetching products:", error);
         }
-     }
+    }
 
-     useEffect(()=>{
+    useEffect(() => {
         fetchData();
-     },[])
+    }, [])
 
- // Delete using Promise Object    
-     const deleteProduct = (pid) =>{
+    // Delete using Promise Object    
+    const deleteProduct = (pid) => {
         ProductServices.removeProduct(pid)
-             .then((response) =>{
+            .then((response) => {
                 fetchData();
-             })
-             .catch((error)=>{
+            })
+            .catch((error) => {
                 console.log("Delete failed:", error);
-             })
-     }
+            })
+    }
 
-// Deleting Using Async Await
+    // Deleting Using Async Await
 
-//    const deleteProduct = async (pid) =>{
-//        try {
+    //    const deleteProduct = async (pid) =>{
+    //        try {
 
-//          await ProductServices.removeProduct(pid);
-//          fetchData();
-        
-//        } catch (error) {
-//         console.log("Deleted Failed :", error);
-        
-//        }
-//    }
+    //          await ProductServices.removeProduct(pid);
+    //          fetchData();
+
+    //        } catch (error) {
+    //         console.log("Deleted Failed :", error);
+
+    //        }
+    //    }
 
     return (
         <div className="p-8">
@@ -116,11 +117,11 @@ export default function Product() {
                                 </td>
 
                                 <td className="border border-gray-300 p-3">
-                                    {product.mfgdate }
+                                    {product.mfgdate}
                                 </td>
 
                                 <td className="border border-gray-300 p-3">
-                                    {product.cid }
+                                    {product.cid}
                                 </td>
 
                                 <td className="border border-gray-300 p-3">
@@ -139,6 +140,16 @@ export default function Product() {
                                         onClick={() => deleteProduct(product.pid)}>
                                         Delete
                                     </button>
+
+
+
+                                    <button
+                                        className="bg-blue-500 text-white px-4 py-2 rounded m-2 hover:bg-blue-600"
+                                        onClick={() => setSelectedProduct(product)}
+                                    >
+                                        View
+                                    </button>
+
                                 </td>
 
                             </tr>
@@ -146,6 +157,33 @@ export default function Product() {
                     </tbody>
 
                 </table>
+
+                {selectedProduct && (
+                    <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
+
+                        <div className="bg-white p-6 rounded-lg shadow-lg w-96">
+
+                            <h2 className="text-2xl font-bold mb-4">
+                                Product Details
+                            </h2>
+
+                            <p><b>ID:</b> {selectedProduct.pid}</p>
+                            <p><b>Name:</b> {selectedProduct.pname}</p>
+                            <p><b>Quantity :</b> {selectedProduct.qty} </p>
+                            <p><b>Price:</b> {selectedProduct.price}</p>
+                            <p><b>Manufacture Date</b> {selectedProduct.mfgdate} </p>
+
+                            <button
+                                className="bg-red-500 text-white px-4 py-2 rounded mt-5"
+                                onClick={() => setSelectedProduct(null)}
+                            >
+                                Close
+                            </button>
+
+                        </div>
+                    </div>
+                )}
+
             </div>
         </div>
     );
