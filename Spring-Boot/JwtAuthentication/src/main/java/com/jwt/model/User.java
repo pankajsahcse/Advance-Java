@@ -4,7 +4,7 @@ package com.jwt.model;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "myuser")
+@Table(name = "myjwtuser")
 public class User {
 
 	@Id
